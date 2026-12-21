@@ -19,7 +19,8 @@ class DF(base.InLoopPollText):
             "format",
             "{p} ({uf:.0f}{m}|{r:.0f}%)",
             "String format (p: partition, s: size, u: used space, "
-            "f: free space, uf: user free space, m: measure, r: ratio (uf/s))",
+            "f: free space, uf: user free space, m: measure, "
+            "r: free ratio (uf/s)), ru: used ratio (u/s))",
         ),
         ("update_interval", 60, "The update interval."),
     ]
@@ -59,6 +60,7 @@ class DF(base.InLoopPollText):
                 uf=self.user_free,
                 m=self.measure,
                 r=(size - self.user_free) / size * 100,
+                ru=(size - self.used) / size * 100,
             )
 
         return text

@@ -1,5 +1,6 @@
 Qtile x.xx.x, released xxxx-xx-xx:
     * features
+      - Add ru (ratio of used disk space) formatting option to DF widget
     * bugfixes
 
 Qtile 0.38.0, released 2026-12-21:
